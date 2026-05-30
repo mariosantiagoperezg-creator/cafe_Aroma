@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Café Aroma</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f3ec;
+            color: #3b2a22;
+        }
+
+        header {
+            background: #4b2e24;
+            color: white;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h2 {
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f4c27a;
+        }
+
+        section {
+            padding: 70px 90px;
+            min-height: 560px;
+        }
+
+        h1, h2, h3 {
+            color: #4b2e24;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 35px;
+        }
+
+        .inicio {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #fff8ef, #ead7c3);
+        }
+
+        .inicio-texto {
+            width: 58%;
+        }
+
+        .inicio h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .inicio p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .inicio-card {
+            background: white;
+            width: 34%;
+            padding: 40px;
+            text-align: center;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(75, 46, 36, 0.18);
+        }
+
+        .inicio-card .icono {
+            font-size: 110px;
+            margin-bottom: 20px;
+        }
+
+        button, .boton {
+            background: #8b5e3c;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .boton:hover {
+            background: #4b2e24;
+        }
+
+        .boton-secundario {
+            background: #d9a766;
+            color: #3b2a22;
+            margin-left: 10px;
+        }
+
+        .etiqueta {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #8b5e3c;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .producto {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(75, 46, 36, 0.12);
+            text-align: center;
+        }
+
+        .producto .icono {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .producto h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .producto p {
+            margin-bottom: 10px;
+        }
+
+        .precio {
+            color: #8b5e3c;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .formulario {
+            width: 65%;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(75, 46, 36, 0.12);
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d0b8a2;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fffdf9;
+        }
+
+        textarea {
+            height: 110px;
+            resize: none;
+        }
+
+        .resultado {
+            margin: 22px 0;
+            padding: 16px;
+            background: #f5e7d4;
+            border-left: 6px solid #8b5e3c;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .inventario-contenedor {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 35px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(75, 46, 36, 0.12);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ead7c3;
+        }
+
+        th {
+            background: #4b2e24;
+            color: white;
+        }
+
+        .estado-ok {
+            color: #287233;
+            font-weight: bold;
+        }
+
+        .estado-bajo {
+            color: #b15b00;
+            font-weight: bold;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(75, 46, 36, 0.12);
+        }
+
+        .contacto-contenedor {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            gap: 35px;
+        }
+
+        .info-contacto {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(75, 46, 36, 0.12);
+        }
+
+        .info-contacto p {
+            margin-bottom: 16px;
+            font-size: 17px;
+        }
+
+        footer {
+            background: #4b2e24;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>☕ Café Aroma</h2>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#pedidos">Pedidos</a>
+            <a href="#reservaciones">Reservaciones</a>
+            <a href="#inventario">Inventario</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="inicio">
+        <div class="inicio-texto">
+            <p class="etiqueta">Sistema web para cafetería</p>
+
+            <h1>Disfruta tu café favorito de forma rápida y sencilla</h1>
+
+            <p>
+                Café Aroma es una plataforma diseñada para consultar el menú,
+                registrar pedidos, administrar reservaciones y controlar los
+                insumos principales de una cafetería.
+            </p>
+
+            <a href="#menu" class="boton">Ver menú</a>
+            <a href="#pedidos" class="boton boton-secundario">Realizar pedido</a>
+        </div>
+
+        <div class="inicio-card">
+            <div class="icono">☕</div>
+            <h3>Servicio cálido y organizado</h3>
+            <p>Pedidos, reservaciones e inventario en una sola plataforma.</p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <p class="etiqueta">Productos disponibles</p>
+        <h2>Menú de la cafetería</h2>
+
+        <div class="menu-grid">
+            <div class="producto">
+                <div class="icono">☕</div>
+                <h3>Café americano</h3>
+                <p>Bebida caliente preparada con café recién filtrado.</p>
+                <p class="precio">$38 MXN</p>
+            </div>
+
+            <div class="producto">
+                <div class="icono">🥛</div>
+                <h3>Latte vainilla</h3>
+                <p>Café espresso con leche vaporizada y toque de vainilla.</p>
+                <p class="precio">$55 MXN</p>
+            </div>
+
+            <div class="producto">
+                <div class="icono">🍫</div>
+                <h3>Capuchino</h3>
+                <p>Espresso con leche espumosa y sabor intenso.</p>
+                <p class="precio">$52 MXN</p>
+            </div>
+
+            <div class="producto">
+                <div class="icono">🧊</div>
+                <h3>Frappé moka</h3>
+                <p>Bebida fría con café, chocolate, hielo y crema batida.</p>
+                <p class="precio">$68 MXN</p>
+            </div>
+
+            <div class="producto">
+                <div class="icono">🥐</div>
+                <h3>Croissant</h3>
+                <p>Pan artesanal ideal para acompañar bebidas calientes.</p>
+                <p class="precio">$42 MXN</p>
+            </div>
+
+            <div class="producto">
+                <div class="icono">🥪</div>
+                <h3>Sándwich especial</h3>
+                <p>Pan integral con jamón, queso, vegetales y aderezo.</p>
+                <p class="precio">$75 MXN</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos">
+        <p class="etiqueta">Atención al cliente</p>
+        <h2>Registro de pedidos</h2>
+
+        <div class="formulario">
+            <label>Nombre del cliente:</label>
+            <input type="text" placeholder="Ingresa tu nombre">
+
+            <label>Producto:</label>
+            <select id="producto" onchange="calcularTotal()">
+                <option value="38">Café americano - $38</option>
+                <option value="55">Latte vainilla - $55</option>
+                <option value="52">Capuchino - $52</option>
+                <option value="68">Frappé moka - $68</option>
+                <option value="42">Croissant - $42</option>
+                <option value="75">Sándwich especial - $75</option>
+            </select>
+
+            <label>Cantidad:</label>
+            <input type="number" id="cantidad" min="1" value="1" oninput="calcularTotal()">
+
+            <label>Tipo de entrega:</label>
+            <select>
+                <option>Consumir en cafetería</option>
+                <option>Para llevar</option>
+            </select>
+
+            <label>Método de pago:</label>
+            <select>
+                <option>Efectivo</option>
+                <option>Tarjeta</option>
+                <option>Transferencia</option>
+            </select>
+
+            <div class="resultado" id="total">
+                Total estimado: $38 MXN
+            </div>
+
+            <button onclick="alert('Pedido registrado correctamente')">
+                Registrar pedido
+            </button>
+        </div>
+    </section>
+
+    <section id="reservaciones">
+        <p class="etiqueta">Organización de mesas</p>
+        <h2>Reservaciones</h2>
+
+        <div class="formulario">
+            <label>Nombre:</label>
+            <input type="text" placeholder="Nombre de la persona que reserva">
+
+            <label>Número de personas:</label>
+            <input type="number" placeholder="Ejemplo: 4">
+
+            <label>Fecha:</label>
+            <input type="date">
+
+            <label>Hora:</label>
+            <input type="time">
+
+            <label>Comentarios:</label>
+            <textarea placeholder="Ejemplo: mesa junto a la ventana"></textarea>
+
+            <button onclick="alert('Reservación guardada correctamente')">
+                Confirmar reservación
+            </button>
+        </div>
+    </section>
+
+    <section id="inventario">
+        <p class="etiqueta">Control interno</p>
+        <h2>Inventario de insumos</h2>
+
+        <div class="inventario-contenedor">
+            <table>
+                <tr>
+                    <th>Insumo</th>
+                    <th>Cantidad</th>
+                    <th>Estado</th>
+                </tr>
+
+                <tr>
+                    <td>Café molido</td>
+                    <td>12 bolsas</td>
+                    <td class="estado-ok">Disponible</td>
+                </tr>
+
+                <tr>
+                    <td>Leche</td>
+                    <td>5 litros</td>
+                    <td class="estado-bajo">Bajo inventario</td>
+                </tr>
+
+                <tr>
+                    <td>Vasos desechables</td>
+                    <td>120 piezas</td>
+                    <td class="estado-ok">Disponible</td>
+                </tr>
+
+                <tr>
+                    <td>Azúcar</td>
+                    <td>3 kg</td>
+                    <td class="estado-bajo">Bajo inventario</td>
+                </tr>
+
+                <tr>
+                    <td>Jarabe de vainilla</td>
+                    <td>6 botellas</td>
+                    <td class="estado-ok">Disponible</td>
+                </tr>
+            </table>
+
+            <div class="panel">
+                <h3>Actualizar insumo</h3>
+
+                <label>Nombre del insumo:</label>
+                <input type="text" placeholder="Ejemplo: Leche">
+
+                <label>Nueva cantidad:</label>
+                <input type="text" placeholder="Ejemplo: 10 litros">
+
+                <label>Estado:</label>
+                <select>
+                    <option>Disponible</option>
+                    <option>Bajo inventario</option>
+                    <option>Agotado</option>
+                </select>
+
+                <br><br>
+
+                <button onclick="alert('Inventario actualizado correctamente')">
+                    Guardar cambios
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <p class="etiqueta">Comunicación</p>
+        <h2>Contacto</h2>
+
+        <div class="contacto-contenedor">
+            <div class="formulario" style="width: 100%;">
+                <label>Nombre:</label>
+                <input type="text" placeholder="Ingresa tu nombre">
+
+                <label>Correo electrónico:</label>
+                <input type="email" placeholder="correo@ejemplo.com">
+
+                <label>Mensaje:</label>
+                <textarea placeholder="Escribe tus dudas o comentarios"></textarea>
+
+                <button onclick="alert('Mensaje enviado correctamente')">
+                    Enviar mensaje
+                </button>
+            </div>
+
+            <div class="info-contacto">
+                <h3>Información de la cafetería</h3>
+                <p>📍 Monterrey, Nuevo León</p>
+                <p>📞 81 4567 9021</p>
+                <p>✉ contacto@cafearoma.com</p>
+                <p>🕒 Lunes a sábado: 8:00 a.m. - 9:00 p.m.</p>
+                <p>☕ Servicio en cafetería y pedidos para llevar.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Café Aroma | Sistema web académico para Metodologías de Desarrollo de Software</p>
+    </footer>
+
+    <script>
+        function calcularTotal() {
+            var precio = Number(document.getElementById("producto").value);
+            var cantidad = Number(document.getElementById("cantidad").value);
+            var total = precio * cantidad;
+
+            document.getElementById("total").innerHTML = "Total estimado: $" + total + " MXN";
+        }
+    </script>
+
+</body>
+</html>
